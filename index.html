@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="id" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KOMA Digital</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Sora:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    .font-heading { font-family: 'Sora', sans-serif; }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+    }
+    .animate-fade-up { animation: fadeUp 0.7s ease-out forwards; }
+    .animate-fade-up-d1 { animation: fadeUp 0.7s ease-out 0.15s forwards; opacity: 0; }
+    .animate-fade-up-d2 { animation: fadeUp 0.7s ease-out 0.3s forwards; opacity: 0; }
+    .animate-fade-up-d3 { animation: fadeUp 0.7s ease-out 0.45s forwards; opacity: 0; }
+    .animate-float { animation: float 4s ease-in-out infinite; }
+    .hero-gradient {
+      background: radial-gradient(ellipse at 20% 50%, rgba(232, 121, 34, 0.12) 0%, transparent 60%),
+                  radial-gradient(ellipse at 80% 20%, rgba(232, 121, 34, 0.08) 0%, transparent 50%);
+    }
+    .card-hover { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+    .card-hover:hover { transform: translateY(-6px); box-shadow: 0 20px 40px rgba(0,0,0,0.08); }
+    .nav-link { position: relative; }
+    .nav-link::after {
+      content: ''; position: absolute; bottom: -2px; left: 0; width: 0; height: 2px;
+      background: #E87922; transition: width 0.3s ease;
+    }
+    .nav-link:hover::after { width: 100%; }
+    .testimonial-card { transition: all 0.4s ease; }
+    .testimonial-card:hover { transform: scale(1.03); }
+    .portfolio-item { overflow: hidden; border-radius: 16px; }
+    .portfolio-item .overlay {
+      opacity: 0; transition: opacity 0.3s ease;
+    }
+    .portfolio-item:hover .overlay { opacity: 1; }
+    input:focus, textarea:focus { outline: none; }
+  </style>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            koma: { orange: '#E87922', dark: '#1A1A2E', surface: '#F7F5F2', text: '#2D2D3A', accent: '#C4622A' }
+          }
+        }
+      }
+    }
+  </script>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full">
+  <div id="app" class="w-full h-full overflow-auto" style="background-color: #F7F5F2; color: #2D2D3A;"><!-- NAV -->
+   <nav id="navbar" class="fixed top-0 left-0 w-full z-50 transition-all duration-300" style="background: rgba(247,245,242,0.85); backdrop-filter: blur(12px);">
+    <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between"><a href="#" id="nav-logo">
+  <img src="logo2.png" alt="KOMA Digital" style="height:70px;">
+     <div class="hidden md:flex items-center gap-8 text-sm font-medium"><a href="#layanan" class="nav-link" style="color: #2D2D3A;">Layanan</a> <a href="#portofolio" class="nav-link" style="color: #2D2D3A;">Portofolio</a> <a href="#testimoni" class="nav-link" style="color: #2D2D3A;">Testimoni</a> <a href="#kontak" class="nav-link" style="color: #2D2D3A;">Kontak</a> <a href="#kontak" class="px-5 py-2.5 rounded-full text-white text-sm font-semibold transition-all duration-300 hover:shadow-lg hover:scale-105" style="background: #E87922;" id="nav-cta">Konsultasi Gratis</a>
+     </div><button id="mobile-toggle" class="md:hidden p-2" onclick="document.getElementById('mobile-menu').classList.toggle('hidden')"> <i data-lucide="menu" style="width:24px;height:24px;color:#1A1A2E;"></i> </button>
+    </div>
+    <div id="mobile-menu" class="hidden md:hidden px-6 pb-4 flex flex-col gap-3 text-sm font-medium"><a href="#layanan" style="color: #2D2D3A;" onclick="document.getElementById('mobile-menu').classList.add('hidden')">Layanan</a> <a href="#portofolio" style="color: #2D2D3A;" onclick="document.getElementById('mobile-menu').classList.add('hidden')">Portofolio</a> <a href="#testimoni" style="color: #2D2D3A;" onclick="document.getElementById('mobile-menu').classList.add('hidden')">Testimoni</a> <a href="#kontak" style="color: #2D2D3A;" onclick="document.getElementById('mobile-menu').classList.add('hidden')">Kontak</a>
+    </div>
+   </nav><!-- HERO -->
+   <header class="hero-gradient pt-28 pb-20 md:pt-36 md:pb-28 px-6">
+    <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center gap-12">
+     <div class="flex-1 text-center md:text-left">
+      <div class="animate-fade-up inline-block px-4 py-1.5 rounded-full text-xs font-semibold mb-6 tracking-wide" style="background: rgba(232,121,34,0.12); color: #E87922;">
+       🚀 #1 Digital Agency untuk UMKM
+      </div>
+      <h1 id="hero-title" class="font-heading text-4xl md:text-5xl lg:text-6xl font-800 leading-tight mb-6 animate-fade-up-d1" style="color: #1A1A2E;">Solusi Digital Marketing untuk UMKM</h1>
+      <p id="hero-subtitle" class="text-lg md:text-xl mb-8 animate-fade-up-d2 leading-relaxed max-w-lg" style="color: #2D2D3A; opacity: 0.75;">Kami bantu UMKM Anda tumbuh lewat strategi digital yang tepat, terukur, dan terjangkau.</p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start animate-fade-up-d3"><a href="#kontak" id="hero-cta" class="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full text-white font-bold text-lg transition-all duration-300 hover:shadow-xl hover:scale-105" style="background: #E87922;"> <i data-lucide="message-circle" style="width:20px;height:20px;"></i> <span>Konsultasi Gratis</span> </a> <a href="#layanan" class="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full font-bold text-lg transition-all duration-300 border-2 hover:scale-105" style="border-color: #1A1A2E; color: #1A1A2E;"> Lihat Layanan </a>
+      </div>
+     </div>
+     <div class="flex-1 flex justify-center animate-float">
+      <div class="relative w-72 h-72 md:w-80 md:h-80">
+       <div class="absolute inset-0 rounded-3xl" style="background: linear-gradient(135deg, #E87922 0%, #C4622A 100%); opacity: 0.15;"></div>
+       <div class="absolute inset-4 rounded-2xl flex items-center justify-center" style="background: white; box-shadow: 0 20px 60px rgba(232,121,34,0.2);">
+  <img src="gambar2.png" alt="KOMA Digital" style="width:600px;">
+</div>
+   </header><!-- STATS -->
+   <section class="py-12 px-6" style="background: #1A1A2E;">
+    <div class="max-w-6xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-6 text-center text-white">
+     <div>
+      <div class="text-3xl font-heading font-800" style="color:#E87922;">
+       35+
+      </div>
+      <div class="text-sm mt-1 opacity-70">
+       Klien UMKM
+      </div>
+     </div>
+     <div>
+      <div class="text-3xl font-heading font-800" style="color:#E87922;">
+       1Th+
+      </div>
+      <div class="text-sm mt-1 opacity-70">
+       Pengalaman
+      </div>
+     </div>
+     <div>
+      <div class="text-3xl font-heading font-800" style="color:#E87922;">
+       40+
+      </div>
+      <div class="text-sm mt-1 opacity-70">
+       Kampanye
+      </div>
+     </div>
+     <div>
+      <div class="text-3xl font-heading font-800" style="color:#E87922;">
+       98%
+      </div>
+      <div class="text-sm mt-1 opacity-70">
+       Klien Puas
+      </div>
+     </div>
+    </div>
+   </section><!-- LAYANAN -->
+   <section id="layanan" class="py-20 px-6">
+    <div class="max-w-6xl mx-auto">
+     <div class="text-center mb-14">
+      <div class="inline-block px-4 py-1.5 rounded-full text-xs font-semibold mb-4" style="background: rgba(232,121,34,0.12); color: #E87922;">
+       Apa yang Kami Tawarkan
+      </div>
+      <h2 id="services-title" class="font-heading text-3xl md:text-4xl font-800" style="color: #1A1A2E;">Layanan Kami</h2>
+     </div>
+     <div class="grid md:grid-cols-3 gap-8">
+      <div class="card-hover rounded-2xl p-8" style="background: white; border: 1px solid rgba(0,0,0,0.06);">
+       <div class="w-14 h-14 rounded-2xl flex items-center justify-center mb-6" style="background: rgba(232,121,34,0.12);"><i data-lucide="smartphone" style="width:28px;height:28px;color:#E87922;"></i>
+       </div>
+       <h3 class="font-heading text-xl font-700 mb-3" style="color: #1A1A2E;">Social Media Management</h3>
+       <p class="leading-relaxed" style="color: #2D2D3A; opacity:0.7;">Strategi konten, desain feed, scheduling, dan analisis performa untuk Instagram, TikTok, dan Facebook bisnis Anda.</p>
+      </div>
+      <div class="card-hover rounded-2xl p-8" style="background: white; border: 1px solid rgba(0,0,0,0.06);">
+       <div class="w-14 h-14 rounded-2xl flex items-center justify-center mb-6" style="background: rgba(232,121,34,0.12);"><i data-lucide="target" style="width:28px;height:28px;color:#E87922;"></i>
+       </div>
+       <h3 class="font-heading text-xl font-700 mb-3" style="color: #1A1A2E;">Digital Advertising</h3>
+       <p class="leading-relaxed" style="color: #2D2D3A; opacity:0.7;">Iklan Google Ads, Meta Ads, dan TikTok Ads yang terukur dengan budget yang efisien untuk hasil maksimal.</p>
+      </div>
+      <div class="card-hover rounded-2xl p-8" style="background: white; border: 1px solid rgba(0,0,0,0.06);">
+       <div class="w-14 h-14 rounded-2xl flex items-center justify-center mb-6" style="background: rgba(232,121,34,0.12);"><i data-lucide="palette" style="width:28px;height:28px;color:#E87922;"></i>
+       </div>
+       <h3 class="font-heading text-xl font-700 mb-3" style="color: #1A1A2E;">Branding &amp; Desain</h3>
+       <p class="leading-relaxed" style="color: #2D2D3A; opacity:0.7;">Logo, brand identity, packaging, dan materi visual yang konsisten untuk membangun citra profesional UMKM Anda.</p>
+      </div>
+     </div>
+    </div>
+   </section><!-- PORTOFOLIO -->
+   <section id="portofolio" class="py-20 px-6" style="background: #1A1A2E;">
+    <div class="max-w-6xl mx-auto">
+     <div class="text-center mb-14">
+      <div class="inline-block px-4 py-1.5 rounded-full text-xs font-semibold mb-4" style="background: rgba(232,121,34,0.2); color: #E87922;">
+       Hasil Kerja Kami
+      </div>
+      <h2 id="portfolio-title" class="font-heading text-3xl md:text-4xl font-800 text-white">Portofolio Kami</h2>
+     </div>
+     <div class="grid md:grid-cols-3 gap-6">
+      <div class="portfolio-item relative cursor-pointer group">
+       <div class="aspect-[4/3] rounded-2xl flex items-center justify-center" style="background: linear-gradient(135deg, #E87922, #C4622A);">
+        <div class="text-center text-white p-6"><i data-lucide="coffee" style="width:48px;height:48px;margin:0 auto 12px;"></i>
+         <div class="font-heading font-700 text-lg">
+          Kopi Nusantara
+         </div>
+         <div class="text-sm opacity-80">
+          Social Media &amp; Branding
+         </div>
+        </div>
+       </div>
+       <div class="overlay absolute inset-0 rounded-2xl flex items-center justify-center" style="background: rgba(26,26,46,0.85);">
+        <div class="text-center text-white p-6">
+         <div class="font-heading font-700 mb-2">
+          +320% Followers
+         </div>
+         <div class="text-sm opacity-70">
+          dalam 3 bulan pertama
+         </div>
+        </div>
+       </div>
+      </div>
+      <div class="portfolio-item relative cursor-pointer group">
+       <div class="aspect-[4/3] rounded-2xl flex items-center justify-center" style="background: linear-gradient(135deg, #1A1A2E, #2D2D3A);">
+        <div class="text-center text-white p-6"><i data-lucide="shirt" style="width:48px;height:48px;margin:0 auto 12px;"></i>
+         <div class="font-heading font-700 text-lg">
+          Fashion Lokal ID
+         </div>
+         <div class="text-sm opacity-80">
+          Ads &amp; E-Commerce
+         </div>
+        </div>
+       </div>
+       <div class="overlay absolute inset-0 rounded-2xl flex items-center justify-center" style="background: rgba(232,121,34,0.9);">
+        <div class="text-center text-white p-6">
+         <div class="font-heading font-700 mb-2">
+          ROAS 5.2x
+         </div>
+         <div class="text-sm opacity-90">
+          Return on Ad Spend
+         </div>
+        </div>
+       </div>
+      </div>
+      <div class="portfolio-item relative cursor-pointer group">
+       <div class="aspect-[4/3] rounded-2xl flex items-center justify-center" style="background: linear-gradient(135deg, #C4622A, #E87922);">
+        <div class="text-center text-white p-6"><i data-lucide="utensils" style="width:48px;height:48px;margin:0 auto 12px;"></i>
+         <div class="font-heading font-700 text-lg">
+          Dapur Mama
+         </div>
+         <div class="text-sm opacity-80">
+          Full Digital Strategy
+         </div>
+        </div>
+       </div>
+       <div class="overlay absolute inset-0 rounded-2xl flex items-center justify-center" style="background: rgba(26,26,46,0.85);">
+        <div class="text-center text-white p-6">
+         <div class="font-heading font-700 mb-2">
+          200+ Order/Hari
+         </div>
+         <div class="text-sm opacity-70">
+          dari 30 order sebelumnya
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- TESTIMONI -->
+   <section id="testimoni" class="py-20 px-6">
+    <div class="max-w-6xl mx-auto">
+     <div class="text-center mb-14">
+      <div class="inline-block px-4 py-1.5 rounded-full text-xs font-semibold mb-4" style="background: rgba(232,121,34,0.12); color: #E87922;">
+       Testimoni
+      </div>
+      <h2 id="testimonial-title" class="font-heading text-3xl md:text-4xl font-800" style="color: #1A1A2E;">Apa Kata Klien Kami</h2>
+     </div>
+     <div class="grid md:grid-cols-3 gap-8">
+      <div class="testimonial-card rounded-2xl p-8" style="background: white; border: 1px solid rgba(0,0,0,0.06);">
+       <div class="flex gap-1 mb-4"><i data-lucide="star" style="width:18px;height:18px;color:#E87922;fill:#E87922;"></i> <i data-lucide="star" style="width:18px;height:18px;color:#E87922;fill:#E87922;"></i> <i data-lucide="star" style="width:18px;height:18px;color:#E87922;fill:#E87922;"></i> <i data-lucide="star" style="width:18px;height:18px;color:#E87922;fill:#E87922;"></i> <i data-lucide="star" style="width:18px;height:18px;color:#E87922;fill:#E87922;"></i>
+       </div>
+       <p class="mb-6 leading-relaxed" style="color: #2D2D3A; opacity:0.8;">"Sejak pakai jasa KOMA, omzet toko online saya naik 3x lipat. Tim-nya profesional dan sangat memahami kebutuhan UMKM."</p>
+       <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full flex items-center justify-center font-bold text-white" style="background: #E87922;">
+         R
+        </div>
+        <div>
+         <div class="font-semibold text-sm" style="color: #1A1A2E;">
+          Rina Handayani
+         </div>
+         <div class="text-xs" style="color: #2D2D3A; opacity:0.5;">
+          Owner, Batik Rina
+         </div>
+        </div>
+       </div>
+      </div>
+      <div class="testimonial-card rounded-2xl p-8" style="background: white; border: 1px solid rgba(0,0,0,0.06);">
+       <div class="flex gap-1 mb-4"><i data-lucide="star" style="width:18px;height:18px;color:#E87922;fill:#E87922;"></i> <i data-lucide="star" style="width:18px;height:18px;color:#E87922;fill:#E87922;"></i> <i data-lucide="star" style="width:18px;height:18px;color:#E87922;fill:#E87922;"></i> <i data-lucide="star" style="width:18px;height:18px;color:#E87922;fill:#E87922;"></i> <i data-lucide="star" style="width:18px;height:18px;color:#E87922;fill:#E87922;"></i>
+       </div>
+       <p class="mb-6 leading-relaxed" style="color: #2D2D3A; opacity:0.8;">"Iklan Meta Ads yang dikelola KOMA sangat efektif. Budget 2 juta bisa menghasilkan penjualan 10 juta lebih. Luar biasa!"</p>
+       <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full flex items-center justify-center font-bold text-white" style="background: #C4622A;">
+         B
+        </div>
+        <div>
+         <div class="font-semibold text-sm" style="color: #1A1A2E;">
+          Budi Santoso
+         </div>
+         <div class="text-xs" style="color: #2D2D3A; opacity:0.5;">
+          Founder, Dapur Mama
+         </div>
+        </div>
+       </div>
+      </div>
+      <div class="testimonial-card rounded-2xl p-8" style="background: white; border: 1px solid rgba(0,0,0,0.06);">
+       <div class="flex gap-1 mb-4"><i data-lucide="star" style="width:18px;height:18px;color:#E87922;fill:#E87922;"></i> <i data-lucide="star" style="width:18px;height:18px;color:#E87922;fill:#E87922;"></i> <i data-lucide="star" style="width:18px;height:18px;color:#E87922;fill:#E87922;"></i> <i data-lucide="star" style="width:18px;height:18px;color:#E87922;fill:#E87922;"></i> <i data-lucide="star" style="width:18px;height:18px;color:#E87922;fill:#E87922;"></i>
+       </div>
+       <p class="mb-6 leading-relaxed" style="color: #2D2D3A; opacity:0.8;">"Branding yang dibuat KOMA bikin toko saya terlihat lebih premium. Pelanggan jadi lebih percaya dan repeat order naik drastis."</p>
+       <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full flex items-center justify-center font-bold text-white" style="background: #1A1A2E;">
+         S
+        </div>
+        <div>
+         <div class="font-semibold text-sm" style="color: #1A1A2E;">
+          Sari Dewi
+         </div>
+         <div class="text-xs" style="color: #2D2D3A; opacity:0.5;">
+          Owner, Kopi Nusantara
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- KONTAK -->
+   <section id="kontak" class="py-20 px-6" style="background: white;">
+    <div class="max-w-6xl mx-auto">
+     <div class="text-center mb-14">
+      <div class="inline-block px-4 py-1.5 rounded-full text-xs font-semibold mb-4" style="background: rgba(232,121,34,0.12); color: #E87922;">
+       Mari Bicara
+      </div>
+      <h2 id="contact-title" class="font-heading text-3xl md:text-4xl font-800" style="color: #1A1A2E;">Hubungi Kami</h2>
+     </div>
+     <div class="grid md:grid-cols-2 gap-12 items-start">
+      <div>
+       <h3 class="font-heading text-xl font-700 mb-4" style="color: #1A1A2E;">Konsultasi Gratis via WhatsApp</h3>
+       <p class="mb-6 leading-relaxed" style="color:#2D2D3A;opacity:0.7;">Ceritakan kebutuhan bisnis Anda dan dapatkan rekomendasi strategi digital marketing yang tepat — gratis, tanpa komitmen.</p><a id="wa-link" href="https://wa.me/6281234567890?text=Halo%20KOMA%20Digital%2C%20saya%20ingin%20konsultasi%20tentang%20digital%20marketing%20untuk%20bisnis%20saya." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-3 px-8 py-4 rounded-full text-white font-bold text-lg transition-all duration-300 hover:shadow-xl hover:scale-105" style="background: #25D366;"> <i data-lucide="message-circle" style="width:24px;height:24px;"></i> Chat WhatsApp </a>
+       <div class="mt-10 flex flex-col gap-4">
+        <div class="flex items-center gap-3">
+         <i data-lucide="mail" style="width:20px;height:20px;color:#E87922;"></i><span style="color:#2D2D3A;">hello@komadigital.id</span>
+        </div>
+        <div class="flex items-center gap-3">
+         <i data-lucide="phone" style="width:20px;height:20px;color:#E87922;"></i><span style="color:#2D2D3A;">+62 812-3456-7890</span>
+        </div>
+        <div class="flex items-center gap-3">
+         <i data-lucide="map-pin" style="width:20px;height:20px;color:#E87922;"></i><span style="color:#2D2D3A;">Semarang, Indonesia</span>
+        </div>
+       </div>
+      </div>
+      <form id="contact-form" class="rounded-2xl p-8" style="background: #F7F5F2; border: 1px solid rgba(0,0,0,0.06);">
+       <div class="mb-5"><label for="name" class="block text-sm font-semibold mb-2" style="color: #1A1A2E;">Nama</label> <input type="text" id="name" placeholder="Nama lengkap Anda" class="w-full px-4 py-3 rounded-xl text-sm transition-all duration-200" style="background:white;border:1.5px solid rgba(0,0,0,0.1);color:#2D2D3A;" onfocus="this.style.borderColor='#E87922'" onblur="this.style.borderColor='rgba(0,0,0,0.1)'">
+       </div>
+       <div class="mb-5"><label for="email" class="block text-sm font-semibold mb-2" style="color: #1A1A2E;">Email</label> <input type="email" id="email" placeholder="email@bisnis.com" class="w-full px-4 py-3 rounded-xl text-sm transition-all duration-200" style="background:white;border:1.5px solid rgba(0,0,0,0.1);color:#2D2D3A;" onfocus="this.style.borderColor='#E87922'" onblur="this.style.borderColor='rgba(0,0,0,0.1)'">
+       </div>
+       <div class="mb-5"><label for="msg" class="block text-sm font-semibold mb-2" style="color: #1A1A2E;">Pesan</label> <textarea id="msg" rows="4" placeholder="Ceritakan kebutuhan bisnis Anda..." class="w-full px-4 py-3 rounded-xl text-sm transition-all duration-200 resize-none" style="background:white;border:1.5px solid rgba(0,0,0,0.1);color:#2D2D3A;" onfocus="this.style.borderColor='#E87922'" onblur="this.style.borderColor='rgba(0,0,0,0.1)'"></textarea>
+       </div><button type="submit" class="w-full py-4 rounded-xl text-white font-bold text-base transition-all duration-300 hover:shadow-lg hover:scale-[1.02]" style="background: #E87922;"> Kirim Pesan </button>
+       <div id="form-success" class="hidden mt-4 p-4 rounded-xl text-center text-sm font-semibold" style="background: rgba(232,121,34,0.1); color: #E87922;">
+        ✅ Pesan terkirim! Kami akan segera menghubungi Anda.
+       </div>
+      </form>
+     </div>
+    </div>
+   </section><!-- FOOTER -->
+   <footer class="py-10 px-6" style="background: #1A1A2E;">
+    <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+     <div class="font-heading text-lg font-700">
+      <span style="color:#E87922;">KOMA</span><span class="text-white">Digital</span>
+     </div>
+     <div class="text-sm text-white opacity-50">
+      © 2024 KOMA Digital. All rights reserved.
+     </div>
+     <div class="flex gap-4"><a href="#" class="w-9 h-9 rounded-full flex items-center justify-center transition-all duration-300 hover:scale-110" style="background: rgba(255,255,255,0.1);"><i data-lucide="instagram" style="width:18px;height:18px;color:#E87922;"></i></a> <a href="#" class="w-9 h-9 rounded-full flex items-center justify-center transition-all duration-300 hover:scale-110" style="background: rgba(255,255,255,0.1);"><i data-lucide="facebook" style="width:18px;height:18px;color:#E87922;"></i></a> <a href="#" class="w-9 h-9 rounded-full flex items-center justify-center transition-all duration-300 hover:scale-110" style="background: rgba(255,255,255,0.1);"><i data-lucide="linkedin" style="width:18px;height:18px;color:#E87922;"></i></a>
+     </div>
+    </div>
+   </footer>
+  </div>
+  <script>
+  // Form handler
+  document.getElementById('contact-form').addEventListener('submit', function(e) {
+    e.preventDefault();
+    document.getElementById('form-success').classList.remove('hidden');
+    this.reset();
+    setTimeout(() => document.getElementById('form-success').classList.add('hidden'), 4000);
+  });
+
+  // Element SDK
+  const defaultConfig = {
+    background_color: '#F7F5F2',
+    surface_color: '#FFFFFF',
+    text_color: '#2D2D3A',
+    primary_action_color: '#E87922',
+    secondary_action_color: '#1A1A2E',
+    font_family: 'Plus Jakarta Sans',
+    font_size: 16,
+    hero_title: 'Solusi Digital Marketing untuk UMKM',
+    hero_subtitle: 'Kami bantu UMKM Anda tumbuh lewat strategi digital yang tepat, terukur, dan terjangkau.',
+    cta_text: 'Konsultasi Gratis',
+    services_title: 'Layanan Kami',
+    portfolio_title: 'Portofolio Kami',
+    testimonial_title: 'Apa Kata Klien Kami',
+    contact_title: 'Hubungi Kami',
+    whatsapp_number: '6281234567890'
+  };
+
+  async function onConfigChange(config) {
+    const c = key => config[key] || defaultConfig[key];
+    const font = c('font_family');
+    const baseSize = c('font_size');
+    const baseFontStack = `${font}, 'Plus Jakarta Sans', sans-serif`;
+
+    // Colors
+    document.getElementById('app').style.backgroundColor = c('background_color');
+    document.getElementById('app').style.color = c('text_color');
+
+    // Text content
+    document.getElementById('hero-title').textContent = c('hero_title');
+    document.getElementById('hero-subtitle').textContent = c('hero_subtitle');
+    document.getElementById('hero-cta').querySelector('span').textContent = c('cta_text');
+    document.getElementById('nav-cta').textContent = c('cta_text');
+    document.getElementById('services-title').textContent = c('services_title');
+    document.getElementById('portfolio-title').textContent = c('portfolio_title');
+    document.getElementById('testimonial-title').textContent = c('testimonial_title');
+    document.getElementById('contact-title').textContent = c('contact_title');
+
+    // WhatsApp
+    const waNum = c('whatsapp_number');
+    document.getElementById('wa-link').href = `https://wa.me/${waNum}?text=Halo%20KOMA%20Digital%2C%20saya%20ingin%20konsultasi%20tentang%20digital%20marketing%20untuk%20bisnis%20saya.`;
+
+    // Colors on specific elements
+    document.getElementById('hero-cta').style.background = c('primary_action_color');
+    document.getElementById('nav-cta').style.background = c('primary_action_color');
+    document.getElementById('hero-title').style.color = c('secondary_action_color');
+    document.getElementById('nav-logo').querySelector('span:first-child').style.color = c('primary_action_color');
+    document.getElementById('nav-logo').querySelector('span:last-child').style.color = c('secondary_action_color');
+
+    // Font
+    document.body.style.fontFamily = baseFontStack;
+    document.querySelectorAll('.font-heading').forEach(el => el.style.fontFamily = `Sora, ${baseFontStack}`);
+
+    // Font size
+    document.getElementById('hero-title').style.fontSize = `${baseSize * 3}px`;
+    document.getElementById('hero-subtitle').style.fontSize = `${baseSize * 1.2}px`;
+    document.getElementById('services-title').style.fontSize = `${baseSize * 2.2}px`;
+    document.getElementById('portfolio-title').style.fontSize = `${baseSize * 2.2}px`;
+    document.getElementById('testimonial-title').style.fontSize = `${baseSize * 2.2}px`;
+    document.getElementById('contact-title').style.fontSize = `${baseSize * 2.2}px`;
+
+    // Surface color on cards
+    document.querySelectorAll('.card-hover, .testimonial-card').forEach(el => {
+      el.style.backgroundColor = c('surface_color');
+    });
+
+    // Submit button
+    document.querySelector('#contact-form button[type="submit"]').style.background = c('primary_action_color');
+  }
+
+  function mapToCapabilities(config) {
+    const c = key => config[key] || defaultConfig[key];
+    function makeColor(key) {
+      return {
+        get: () => c(key),
+        set: (v) => { config[key] = v; window.elementSdk.setConfig({ [key]: v }); }
+      };
+    }
+    return {
+      recolorables: [
+        makeColor('background_color'),
+        makeColor('surface_color'),
+        makeColor('text_color'),
+        makeColor('primary_action_color'),
+        makeColor('secondary_action_color')
+      ],
+      borderables: [],
+      fontEditable: {
+        get: () => c('font_family'),
+        set: (v) => { config.font_family = v; window.elementSdk.setConfig({ font_family: v }); }
+      },
+      fontSizeable: {
+        get: () => c('font_size'),
+        set: (v) => { config.font_size = v; window.elementSdk.setConfig({ font_size: v }); }
+      }
+    };
+  }
+
+  function mapToEditPanelValues(config) {
+    const c = key => config[key] || defaultConfig[key];
+    return new Map([
+      ['hero_title', c('hero_title')],
+      ['hero_subtitle', c('hero_subtitle')],
+      ['cta_text', c('cta_text')],
+      ['services_title', c('services_title')],
+      ['portfolio_title', c('portfolio_title')],
+      ['testimonial_title', c('testimonial_title')],
+      ['contact_title', c('contact_title')],
+      ['whatsapp_number', c('whatsapp_number')]
+    ]);
+  }
+
+  if (window.elementSdk) {
+    window.elementSdk.init({ defaultConfig, onConfigChange, mapToCapabilities, mapToEditPanelValues });
+  }
+
+  lucide.createIcons();
+</script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9e814a1f66f1eb9d',t:'MTc3NTQ4MzcxOS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
